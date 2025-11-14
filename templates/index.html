@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Transform Hiring — AI-Powered Resume Screening</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <!-- HERO Section -->
+  <section class="hero" role="region" aria-label="Hero - Transform Hiring">
+    <div class="hero-inner">
+
+      <!-- Logo fixed top-left -->
+      <div class="hero-logo-left">
+        <button class="home-btn" aria-label="Home - Automated Resume Screener">
+          <img src="/static/logo_1.png" alt="Logo" />
+        </button>
+      </div>
+
+      <!-- Centered hero content -->
+      <div class="hero-main-content">
+        <div class="hero-badge" aria-hidden="true">AI-Powered Recruitment</div>
+        <h1 class="hero-title">
+          Empower Your Hiring
+          <br />
+          with <span class="hero-highlight">Klusterfirst's</span>
+          <br />
+          AI Resume Screening
+        </h1>
+        <p class="hero-subtitle">Upload. Analyze. Rank. Decide Smarter.</p>
+
+        <div class="hero-ctas">
+          <button id="hero_get_started" class="button hero-primary" aria-label="Get started free">Get Started </button>
+          <button id="hero_watch_demo" class="button small ghost" aria-label="Watch demo">Watch Demo</button>
+        </div>
+
+        <div class="hero-metrics" aria-hidden="true">
+          <div class="metric">
+            <div class="metric-num">10x</div>
+            <div class="metric-label">Faster Screening</div>
+          </div>
+          <div class="metric">
+            <div class="metric-num">95%</div>
+            <div class="metric-label">Accuracy Rate</div>
+          </div>
+          <div class="metric">
+            <div class="metric-num">80%</div>
+            <div class="metric-label">Less Manual Review</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Upload & JD Section -->
+  <main>
+    <div class="top-section" id="top_section">
+      <!-- Upload Resumes -->
+      <section class="section upload-card hover-card" aria-labelledby="upload_title">
+        <h2 id="upload_title">📂 Upload Resumes</h2>
+
+        <div class="upload-box" id="drop_zone" role="button" tabindex="0" aria-label="Drop resumes here or click to browse">
+          <div class="upload-inner">
+            <p class="upload-instructions">Drag & Drop Resume Files<br>or click to browse</p>
+            <button class="button small ghost" id="browse_btn" type="button">Browse files</button>
+          </div>
+          <input type="file" id="resume_files" multiple accept=".pdf,.doc,.docx,.txt" aria-label="Resume files input" />
+          <div id="file_list_dropdown" class="file-list-dropdown" aria-live="polite"></div>
+        </div>
+
+        <div class="upload-meta">
+          <span id="file_count_text" class="file-count">No files uploaded</span>
+          <small class="muted">Max file size 10MB each (client-side check)</small>
+        </div>
+      </section>
+
+      <!-- Job Description -->
+      <section class="section jd-card hover-card" aria-labelledby="jd_title">
+        <h2 id="jd_title">📝 Job Description</h2>
+
+        <div class="jd-toggle" role="tablist" aria-label="Job description input type">
+          <label class="jd-option" role="presentation">
+            <input type="radio" name="jd_input_type" id="jd_type_paragraph" value="paragraph" checked aria-controls="paragraph_jd_div" />
+            Paragraph
+          </label>
+          <label class="jd-option" role="presentation">
+            <input type="radio" name="jd_input_type" id="jd_type_form" value="form" aria-controls="form_jd_div" />
+            Form
+          </label>
+        </div>
+
+        <div id="paragraph_jd_div" class="jd-panel visible" aria-hidden="false">
+          <label for="jd_text" class="sr-only">Job Description</label>
+          <textarea id="jd_text" rows="6" placeholder="Enter the Job Description here..." aria-label="Job description text"></textarea>
+        </div>
+
+        <div id="form_jd_div" class="jd-panel" aria-hidden="true" style="display:none;">
+          <label for="jd_role" class="sr-only">Job role</label>
+          <input type="text" id="jd_role" list="roles" placeholder="Job Role" aria-label="Job role" />
+          <datalist id="roles">
+            <option value="Software Engineer"></option>
+            <option value="Sales Executive"></option>
+            <option value="Data Analyst"></option>
+            <option value="Project Manager"></option>
+            <option value="DevOps Engineer"></option>
+            <option value="Product Manager"></option>
+            <option value="QA Engineer"></option>
+            <option value="Other"></option>
+          </datalist>
+
+          <label for="jd_experience" class="sr-only">Minimum experience</label>
+          <input type="number" id="jd_experience" placeholder="Minimum Experience (years)" min="0" max="50" value="2" aria-label="Minimum experience in years" />
+
+          <label for="jd_education" class="sr-only">Minimum education</label>
+          <select id="jd_education" aria-label="Minimum education">
+            <option value="Any">Any</option>
+            <option value="Diploma">Diploma</option>
+            <option value="Bachelor's">Bachelor's</option>
+            <option value="Master's">Master's</option>
+            <option value="PhD">PhD</option>
+          </select>
+
+          <label for="jd_skills" class="sr-only">Key skills</label>
+          <input type="text" id="jd_skills" placeholder="Key Skills (comma separated)" aria-label="Key skills" />
+        </div>
+      </section>
+    </div>
+
+    <!-- Candidate Count Section -->
+    <section class="section count-section hover-card" aria-labelledby="count_title">
+      <h3 id="count_title">Number of Candidates to Shortlist</h3>
+      <input type="number" id="num_candidates" min="1" max="50" value="10" aria-label="Number of candidates to shortlist" />
+    </section>
+
+    <!-- Action Buttons -->
+    <section class="buttons-row" role="region" aria-label="Actions">
+      <button id="shortlist_btn" class="button primary" aria-label="Shortlist candidates">🚀 Shortlist Candidates</button>
+      <button id="reset_btn" class="button secondary" aria-label="Reset all">🔄 Reset All</button>
+    </section>
+
+    <!-- Results Section -->
+    <section id="results_section" class="section hover-card results-section" hidden aria-labelledby="results_title">
+      <div class="results-header">
+        <h3 id="results_title">Shortlisted Candidates</h3>
+        <button id="download_all_btn" class="button small" hidden aria-label="Download all shortlisted resumes">⬇️ Download All (ZIP)</button>
+      </div>
+      <div id="results_container" class="results-grid" role="list"></div>
+    </section>
+  </main>
+
+  <!-- Toast container -->
+  <div id="toast_container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Footer -->
+  <footer class="footer-light" role="contentinfo">
+    <div class="footer-title">Developed by Kluster First</div>
+    <div class="footer-tag">Fueling Digital Growth Through Data Excellence</div>
+    <div class="footer-icons" role="navigation" aria-label="External links">
+      <a href="https://klusterfirst.com/" target="_blank" rel="noopener" aria-label="Kluster First website">
+        <img src="https://cdn-icons-png.flaticon.com/512/5968/5968773.png" alt="Kluster First Logo" />
+      </a>
+      <a href="https://www.linkedin.com/company/kluster-first/" target="_blank" rel="noopener" aria-label="Kluster First LinkedIn">
+        <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/linkedin.svg" alt="LinkedIn" />
+      </a>
+      <a href="mailto:Info@klusterfirst.com" aria-label="Email">
+        <img src="https://cdn-icons-png.flaticon.com/512/732/732200.png" alt="Email" />
+      </a>
+    </div>
+  </footer>
+
+  <script src="/static/app.js" defer></script>
+</body>
+</html>
